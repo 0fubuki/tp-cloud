@@ -14,10 +14,10 @@
         }
         header {
             text-align: center;
-            padding: 60px 20px 30px;
+            padding: 40px 20px 20px;
         }
         header h1 {
-            font-size: 3rem;
+            font-size: 2.8rem;
             background: linear-gradient(to right, #a78bfa, #60a5fa);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -25,89 +25,151 @@
         }
         header p {
             color: #a0aec0;
-            margin-top: 10px;
-            font-size: 1.1rem;
+            margin-top: 8px;
+            font-size: 1rem;
         }
         .container {
-            max-width: 800px;
+            max-width: 700px;
             margin: 0 auto;
             padding: 20px;
         }
-        .card {
+
+        /* Zone de chat */
+        .chat-box {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px;
+            padding: 20px;
+            min-height: 350px;
+            max-height: 450px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .chat-box::-webkit-scrollbar { width: 5px; }
+        .chat-box::-webkit-scrollbar-thumb {
+            background: rgba(167,139,250,0.4);
+            border-radius: 10px;
+        }
+
+        /* Bulles de message */
+        .bubble-row {
+            display: flex;
+            align-items: flex-end;
+            gap: 10px;
+        }
+        .bubble-row.me {
+            flex-direction: row-reverse;
+        }
+        .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+            color: white;
+        }
+        .bubble {
+            max-width: 65%;
+            padding: 12px 16px;
+            border-radius: 18px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            word-break: break-word;
+        }
+        .bubble-row:not(.me) .bubble {
+            background: rgba(255,255,255,0.1);
+            border-bottom-left-radius: 4px;
+            color: #e2e8f0;
+        }
+        .bubble-row.me .bubble {
+            background: linear-gradient(to right, #a78bfa, #60a5fa);
+            border-bottom-right-radius: 4px;
+            color: white;
+        }
+        .bubble .sender {
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+            opacity: 0.75;
+        }
+
+        /* Formulaire */
+        .form-card {
             background: rgba(255,255,255,0.05);
-            backdrop-filter: blur(10px);
             border: 1px solid rgba(255,255,255,0.1);
             border-radius: 20px;
-            padding: 40px;
-            margin-bottom: 40px;
+            padding: 24px;
         }
-        .card h2 {
-            font-size: 1.4rem;
-            margin-bottom: 20px;
-            color: #a78bfa;
+        .form-row {
+            display: flex;
+            gap: 12px;
+            align-items: center;
         }
-        input, textarea {
-            width: 100%;
+        input[type="text"] {
+            flex: 1;
             padding: 14px 18px;
-            margin-bottom: 16px;
-            border-radius: 12px;
+            border-radius: 50px;
             border: 1px solid rgba(255,255,255,0.15);
             background: rgba(255,255,255,0.07);
             color: white;
             font-size: 1rem;
             outline: none;
-            transition: border 0.3s;
         }
-        input::placeholder, textarea::placeholder { color: #718096; }
-        input:focus, textarea:focus {
-            border-color: #a78bfa;
-        }
-        textarea { height: 120px; resize: none; }
-        button {
+        input[type="text"]::placeholder { color: #718096; }
+        input[type="text"]:focus { border-color: #a78bfa; }
+        textarea {
             width: 100%;
-            padding: 16px;
+            padding: 14px 18px;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.15);
+            background: rgba(255,255,255,0.07);
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            resize: none;
+            height: 80px;
+            margin-bottom: 12px;
+        }
+        textarea::placeholder { color: #718096; }
+        textarea:focus { border-color: #a78bfa; }
+        .name-row {
+            margin-bottom: 12px;
+        }
+        button {
+            padding: 14px 28px;
             border: none;
-            border-radius: 12px;
+            border-radius: 50px;
             background: linear-gradient(to right, #a78bfa, #60a5fa);
             color: white;
-            font-size: 1.1rem;
+            font-size: 1rem;
             font-weight: 700;
             cursor: pointer;
             transition: opacity 0.3s, transform 0.2s;
+            white-space: nowrap;
         }
         button:hover { opacity: 0.9; transform: translateY(-2px); }
-        .messages-title {
-            text-align: center;
-            font-size: 1.6rem;
-            font-weight: 700;
-            margin-bottom: 24px;
-            color: #e2e8f0;
-        }
-        .message-item {
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.08);
-            border-radius: 16px;
-            padding: 20px 24px;
-            margin-bottom: 16px;
-            transition: transform 0.2s;
-        }
-        .message-item:hover { transform: translateY(-3px); }
-        .message-item .name {
-            font-weight: 700;
-            color: #a78bfa;
-            font-size: 1rem;
-            margin-bottom: 6px;
-        }
-        .message-item .content {
-            color: #cbd5e0;
-            font-size: 0.95rem;
-            line-height: 1.6;
-        }
+
         footer {
             text-align: center;
-            padding: 30px;
+            padding: 24px;
             color: #4a5568;
+            font-size: 0.8rem;
+        }
+
+        .chat-title {
+            text-align: center;
+            color: #a78bfa;
             font-size: 0.85rem;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
         }
     </style>
 </head>
@@ -118,22 +180,23 @@
     </header>
 
     <div class="container">
-        <div class="card">
-            <h2>✍️ Laisser un message</h2>
+        <p class="chat-title">💬 Messages en direct</p>
+        <div class="chat-box" id="messages-list"></div>
+
+        <div class="form-card">
             <form id="message-form">
-                <input type="text" id="username" placeholder="Votre nom" required>
-                <textarea id="message-text" placeholder="Votre message..." required></textarea>
-                <button type="submit">🚀 Envoyer au Cloud</button>
+                <div class="name-row">
+                    <input type="text" id="username" placeholder="👤 Votre nom..." required>
+                </div>
+                <textarea id="message-text" placeholder="✍️ Votre message..." required></textarea>
+                <div style="text-align:right;">
+                    <button type="submit">Envoyer 🚀</button>
+                </div>
             </form>
         </div>
-
-        <div class="messages-title">💬 Messages en temps réel</div>
-        <div id="messages-list"></div>
     </div>
 
-    <footer>
-        © 2026 CloudVoices · Propulsé par Firebase & Vercel
-    </footer>
+    <footer>© 2026 CloudVoices · Propulsé par Firebase & Vercel</footer>
 
     <script type="module" src="app.js"></script>
 </body>
