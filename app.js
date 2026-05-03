@@ -15,7 +15,13 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const colRef = collection(db, "messages");
 
-// Ajout de données
+const colors = ["#a78bfa","#60a5fa","#34d399","#f87171","#fbbf24","#f472b6"];
+function getColor(name) {
+    let hash = 0;
+    for (let c of name) hash += c.charCodeAt(0);
+    return colors[hash % colors.length];
+}
+
 const form = document.getElementById("message-form");
 form.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -29,19 +35,37 @@ form.addEventListener("submit", async (e) => {
         });
         form.reset();
     } catch (error) {
-        console.error("Erreur d'ajout : ", error);
+        console.error("Erreur : ", error);
     }
 });
 
-// Lecture en temps réel
 const listContainer = document.getElementById("messages-list");
-const q = query(colRef, orderBy("timestamp", "desc"));
+const myName = () => document.getElementById("username").value;
+
+const q = query(colRef, orderBy("timestamp", "asc"));
 onSnapshot(q, (snapshot) => {
     listContainer.innerHTML = "";
     snapshot.docs.forEach(doc => {
         const data = doc.data();
-        const div = document.createElement("div");
-        div.innerHTML = `<strong>${data.name}</strong> : ${data.content}`;
-        listContainer.appendChild(div);
+        const isMe = data.name === myName();
+        const color = getColor(data.name);
+        const initial = data.name.charAt(0).toUpperCase();
+
+        const row = document.createElement("div");
+        row.className = "bubble-row" + (isMe ? " me" : "");
+
+        const avatar = document.createElement("div");
+        avatar.className = "avatar";
+        avatar.style.background = color;
+        avatar.textContent = initial;
+
+        const bubble = document.createElement("div");
+        bubble.className = "bubble";
+        bubble.innerHTML = `<div class="sender">${data.name}</div>${data.content}`;
+
+        row.appendChild(avatar);
+        row.appendChild(bubble);
+        listContainer.appendChild(row);
     });
+    listContainer.scrollTop = listContainer.scrollHeight;
 });
