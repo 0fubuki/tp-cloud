@@ -2,22 +2,138 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>TP Cloud - Livre d'Or Serverless</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudVoices – Livre d'Or</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            min-height: 100vh;
+            color: white;
+        }
+        header {
+            text-align: center;
+            padding: 60px 20px 30px;
+        }
+        header h1 {
+            font-size: 3rem;
+            background: linear-gradient(to right, #a78bfa, #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+        header p {
+            color: #a0aec0;
+            margin-top: 10px;
+            font-size: 1.1rem;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+        }
+        .card h2 {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: #a78bfa;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 14px 18px;
+            margin-bottom: 16px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.15);
+            background: rgba(255,255,255,0.07);
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: border 0.3s;
+        }
+        input::placeholder, textarea::placeholder { color: #718096; }
+        input:focus, textarea:focus {
+            border-color: #a78bfa;
+        }
+        textarea { height: 120px; resize: none; }
+        button {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(to right, #a78bfa, #60a5fa);
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: opacity 0.3s, transform 0.2s;
+        }
+        button:hover { opacity: 0.9; transform: translateY(-2px); }
+        .messages-title {
+            text-align: center;
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 24px;
+            color: #e2e8f0;
+        }
+        .message-item {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            padding: 20px 24px;
+            margin-bottom: 16px;
+            transition: transform 0.2s;
+        }
+        .message-item:hover { transform: translateY(-3px); }
+        .message-item .name {
+            font-weight: 700;
+            color: #a78bfa;
+            font-size: 1rem;
+            margin-bottom: 6px;
+        }
+        .message-item .content {
+            color: #cbd5e0;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #4a5568;
+            font-size: 0.85rem;
+        }
+    </style>
 </head>
 <body>
-    <div id="app">
-        <h1>Livre d'Or Cloud Computing</h1>
+    <header>
+        <h1>☁️ CloudVoices</h1>
+        <p>Partagez vos pensées avec le monde entier, en temps réel</p>
+    </header>
 
-        <form id="message-form">
-            <input type="text" id="username" placeholder="Votre nom" required>
-            <textarea id="message-text" placeholder="Votre message" required></textarea>
-            <button type="submit">Envoyer au Cloud</button>
-        </form>
+    <div class="container">
+        <div class="card">
+            <h2>✍️ Laisser un message</h2>
+            <form id="message-form">
+                <input type="text" id="username" placeholder="Votre nom" required>
+                <textarea id="message-text" placeholder="Votre message..." required></textarea>
+                <button type="submit">🚀 Envoyer au Cloud</button>
+            </form>
+        </div>
 
-        <hr>
-        <h2>Messages en temps réel</h2>
+        <div class="messages-title">💬 Messages en temps réel</div>
         <div id="messages-list"></div>
     </div>
+
+    <footer>
+        © 2026 CloudVoices · Propulsé par Firebase & Vercel
+    </footer>
 
     <script type="module" src="app.js"></script>
 </body>
